@@ -7,7 +7,15 @@
  */
 #if defined(TICKETS_USE_PDCURSES)
 #if defined(__has_include)
-#if __has_include(<pdcurses/curses.h>)
+/*
+ * MSYS2 ships PDCursesMod, which is built with PDC_WIDE and PDC_FORCE_UTF8.
+ * Its pdcurses.h wrapper defines those options before including curses.h.
+ * Including <pdcurses/curses.h> directly selects the wrong ABI and leaves
+ * endwin() (renamed by the header) without a matching library symbol.
+ */
+#if __has_include(<pdcurses.h>)
+#include <pdcurses.h>
+#elif __has_include(<pdcurses/curses.h>)
 #include <pdcurses/curses.h>
 #else
 #include <curses.h>
