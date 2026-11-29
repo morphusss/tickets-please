@@ -1,0 +1,85 @@
+# Tickets, Please data pools.
+# Edit this file to change names, cities, dates, dialogue, or rule unlocks.
+# The game generates passengers from these pools; it does not store fixed cases.
+
+version 1
+
+# A rule becomes active on this shift number and stays active afterwards.
+rule route 1
+rule departure 2
+rule student 3
+rule senior 4
+senior_age 65
+
+city Northhaven
+city Silverbrook
+city Eastport
+city Highbridge
+city Rivermouth
+city Stonebridge
+city Fairhaven
+city Lowmoor
+
+first Mara
+first Dario
+first Priya
+first Tomas
+first Elin
+first Oskar
+first Lina
+first Milo
+first Agatha
+first Bernard
+first Celia
+first Hector
+first Nadia
+first Rufus
+first Ivo
+first Sana
+first Felix
+first Greta
+
+last Vell
+last Quill
+last Nand
+last Reed
+last Marsh
+last Bane
+last Voss
+last Trent
+last Stone
+last Pike
+last Ward
+last Lowe
+last Sol
+last Hale
+last Mercer
+last Amin
+last Holt
+last Crane
+
+statement I am travelling to see family.
+statement I have a ticket right here.
+statement The timetable was hard to read today.
+statement This is my first trip on this line.
+statement I hope I have the right platform.
+statement I bought this ticket yesterday.
+statement I am meeting a friend at the next stop.
+statement I do not travel this route very often.
+
+# yyyy mm dd hh mm arrival_hour arrival_minute (arrival is the same day)
+departure 2026 3 7 9 15 13 40
+departure 2026 3 14 9 15 12 5
+departure 2026 3 21 14 30 18 20
+departure 2026 3 28 18 0 21 10
+departure 2026 4 4 7 45 11 30
+departure 2026 4 11 10 20 14 5
+departure 2026 4 18 16 10 19 55
+
+dialogue none | Anything to declare? | Only a sandwich.
+dialogue present_student | May I see your student card? | Here it is. The date is on the front.
+dialogue admit_no_student | Do you have a student card? | No, I left it at home.
+dialogue present_id | May I see your identification? | Here. The birth date is on the front.
+dialogue admit_no_id | Do you have identification? | No, I do not have it with me.
+dialogue admit_wrong_departure | Is this ticket for today's departure? | No, I must have bought the wrong date.
+dialogue admit_wrong_route | Is this the right route? | No, I picked up the wrong ticket.

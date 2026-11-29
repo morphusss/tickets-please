@@ -2,6 +2,7 @@
 #define TICKETS_DATETIME_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
 typedef struct {
   int year;   /* Full year */
@@ -12,5 +13,7 @@ typedef struct {
 } DateTime;
 
 bool datetime_equals(DateTime a, DateTime b);
+
+void datetime_format(DateTime value, char *buffer, size_t buffer_size);
 
 #endif // !
